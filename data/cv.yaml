@@ -1,12 +1,12 @@
-# Facts behind the CV page, the Italian profile and the PDF. Source: PoliTo staff page, IRIS, ORCID.
+# Facts behind the CV page, the Italian profile and the PDF. Source: PoliTo staff page, IRIS, ORCID; dates of positions and certificates from his LinkedIn profile (read 16 December 2026).
 positions:
   - title: Assistant Professor (fixed-term, RTD-A)
     title_it: Ricercatore a tempo determinato (RTD-A)
     org: Politecnico di Torino, Department of Mechanical and Aerospace Engineering (DIMEAS)
     org_it: Politecnico di Torino, Dipartimento di Ingegneria Meccanica e Aerospaziale (DIMEAS)
     url: https://www.polito.it/en/staff?p=luca.santoro
-    when: 2025 – present
-    when_it: 2025 – oggi
+    when: Nov 2025 – present
+    when_it: nov 2025 – oggi
     text: Research on non-destructive testing of welded joints, active thermography, machine learning for inspection and in-process weld monitoring. Scientific sector IIND-03/A, Machine Design.
     text_it: Ricerca su controlli non distruttivi dei giunti saldati, termografia attiva, machine learning per l'ispezione e monitoraggio della saldatura in processo. Settore IIND-03/A, Progettazione meccanica e costruzione di macchine.
   - title: Co-founder and CEO
@@ -18,38 +18,36 @@ positions:
     when_it: apr 2024 – oggi
     text: Weld monitoring systems that combine thermal cameras, vision and machine learning. Project started in April 2024, company incorporated in February 2025.
     text_it: Sistemi di monitoraggio della saldatura che uniscono termocamere, visione e machine learning. Progetto avviato ad aprile 2024, società costituita a febbraio 2025.
+  - title: Research fellow
+    title_it: Borsista di ricerca
+    org: Politecnico di Torino
+    org_it: Politecnico di Torino
+    when: Nov 2024 – Nov 2025
+    when_it: nov 2024 – nov 2025
   - title: Visiting researcher
     title_it: Visiting researcher
-    org: Technical University of Munich
-    org_it: Technical University of Munich
-    when: "2023"
-    when_it: "2023"
+    org: Technical University of Munich, Chair of Metal Structures
+    org_it: Technical University of Munich, Chair of Metal Structures
+    when: Apr – Jul 2023
+    when_it: apr – lug 2023
     text: Fatigue of additively manufactured stainless steel for civil applications, and an iterative thermographic method to estimate the fatigue limit.
     text_it: Fatica di acciai inossidabili da manifattura additiva per applicazioni civili e metodo termografico iterativo per stimare il limite di fatica.
-  - title: Engineering consultant
+  - title: Freelance engineer
     title_it: Ingegnere libero professionista
     org: Own engineering practice
     org_it: Studio di ingegneria
-    when: 2020 – 2024
-    when_it: 2020 – 2024
+    when: Dec 2020 – Jun 2024
+    when_it: dic 2020 – giu 2024
     text: Fracture mechanics, finite element analysis and technical computing in Python.
     text_it: Meccanica della frattura, analisi agli elementi finiti e calcolo tecnico in Python.
   - title: Research fellow
     title_it: Borsista di ricerca
     org: Politecnico di Torino
     org_it: Politecnico di Torino
-    when: 2019 – 2020
-    when_it: 2019 – 2020
+    when: Oct 2019 – Oct 2020
+    when_it: ott 2019 – ott 2020
     text: Design and testing of mechanical drive components, thermography and damping materials.
     text_it: Progettazione e sperimentazione di organi di trasmissione, termografia e materiali smorzanti.
-  - title: Intern
-    title_it: Tirocinio
-    org: ADES Group
-    org_it: ADES Group
-    when: 2019, 2021
-    when_it: 2019, 2021
-    text: Risk-based inspection to API 580 and API 581; residual stress detection in steel welds with active thermography.
-    text_it: Risk-based inspection secondo API 580 e API 581; rilievo delle tensioni residue in saldature d'acciaio con termografia attiva.
 education:
   - title: PhD in Mechanical Engineering, XXXVII cycle
     title_it: Dottorato di ricerca in Ingegneria Meccanica, XXXVII ciclo
@@ -69,8 +67,8 @@ education:
 qualifications:
   - {when: "2024", text: "Thermographic testing (TT), Level 3, ISO 9712", text_it: "Prove termografiche (TT), livello 3, ISO 9712"}
   - {when: "2024", text: "Nominated examiner for thermographic testing, ISO 9712 Levels 1, 2 and 3 (nominated July 2024)", text_it: "Nomina a esaminatore per le prove termografiche, ISO 9712 livelli 1, 2 e 3 (luglio 2024)"}
-  - {when: "2022", text: "CSWIP 3.0, The Welding Institute", text_it: "CSWIP 3.0, The Welding Institute"}
-  - {when: "2019", text: "Registered engineer, Ordine degli Ingegneri della Provincia di Siracusa", text_it: "Iscrizione all'Ordine degli Ingegneri della Provincia di Siracusa"}
+  - {when: "2022", text: "CSWIP 3.1 Welding Inspector, The Welding Institute (TWI)", text_it: "CSWIP 3.1 Welding Inspector, The Welding Institute (TWI)"}
+  - {when: "2020", text: "Registered engineer, Ordine degli Ingegneri della Provincia di Siracusa", text_it: "Iscrizione all'Ordine degli Ingegneri della Provincia di Siracusa"}
 patents:
   - name: Non-destructive testing of welded joints by active thermography
     name_it: Metodologia per il controllo non distruttivo di giunti saldati tramite termografia attiva
