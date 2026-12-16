@@ -14,7 +14,7 @@ image_alt: "Infrared frame of a weld in progress, with the pool under the torch 
 facts:
   - {k: My role, v: Co-founder and CEO}
   - {k: Origin, v: "Politecnico di Torino, DIMEAS. Project started in April 2024, company incorporated in February 2025"}
-  - {k: Scientific advisor, v: Prof. Raffaella Sesana}
+  - {k: Scientific advisors, v: Prof. Raffaella Sesana and Prof. Francesca Maria Curà}
   - {k: Research record, v: "[Politecnico di Torino research registry](https://www.polito.it/ricerca/una-ricerca-integrata/anagrafe-della-ricerca?progetto=459/2024)"}
 papers: [11583-2981007, 11583-3000572]
 ---
