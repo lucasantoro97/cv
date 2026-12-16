@@ -1,5 +1,5 @@
 ---
-# To publish author profile pages, remove all the `_build` and `cascade` settings below.
+# Co-author pages stay unpublished: the publication list is the place to find them.
 _build:
   render: never
 cascade:

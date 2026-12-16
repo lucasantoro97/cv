@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap page"><p class="crumb"><a href="{{ "publication/" | relURL }}">Publications</a></p>
+<header class="page-head"><h1>{{ .Title }}</h1><p class="lead">Papers, patents and theses by Luca Santoro on this topic.</p></header>
+<h2 class="vh">Publications</h2>
+<ol class="pubs">{{ range .Pages.ByDate.Reverse }}{{ if eq .Section "publication" }}{{ partial "ls/pub.html" (dict "page" . "lang" "en") }}{{ end }}{{ end }}</ol></div>
+{{ end }}

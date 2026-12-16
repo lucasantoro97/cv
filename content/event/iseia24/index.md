@@ -1,63 +1,17 @@
 ---
-title: Directional Thermal Diffusivity of Additive Manufactured Thin Sheets
-
-event: 3rd International Symposium on Industrial Engineering and Automation
-event_url: https://isiea.events.unibz.it/
-
-location: Free University of Bolzano
-address: 
-  street: ''
-  city: Bozen-Bolzano
-  region: ''
-  postcode: ''
-  country: Italy
-
-summary: 3rd International Symposium on Industrial Engineering and Automation at the university of Bolzano in südtirol.
-abstract: 'The thermal responses of two additive manufactured specimens (as built and heat treated) was analyzed for a steel magnetic plate as a case study. The analysis was based on the evidence that variations in the thermal properties of a material can be measured as a phase delay in material thermal diffusion. The specimens underwent active lock in laser thermography testing. The thermal signal post-processing was performed by a in-house Python code which automates the search for the laser beam centroid on the acqured thermal map. The directional diffusivity is then obtained. The results showed that after heat treatment, the slope of the phase diagram changed, indicating a change in thermal diffusivity and hence, thermal conductivity. The results highlight that the thermographic non destructive full field non contact approach can be used to evaluate the microstructure and thermal performance of magnetic steel additive manufactured components.'
-
-# Talk start and end times.
-#   End time can optionally be hidden by prefixing the line with `#`.
-date: '2024-06-18T13:00:00Z'
-date_end: '2024-06-18T15:00:00Z'
-all_day: false
-
-# Schedule page publish date (NOT talk date).
-publishDate: '2022-09-01T00:00:00Z'
-
-authors:
-  - admin
-
-tags: ["Thermography","Conference"]
-
-# Is this a featured talk? (true/false)
-featured: false
-
-image:
-  caption: 'ISEIA 2024'
-  focal_point: Right
-
-#links:
-#  - icon: twitter
-#    icon_pack: fab
-#    name: Follow
-#    url: https://twitter.com/georgecushen
-url_code: ''
-url_pdf: ''
-url_slides: ''
-url_video: ''
-
-# Markdown Slides (optional).
-#   Associate this talk with Markdown slides.
-#   Simply enter your slide deck's filename without extension.
-#   E.g. `slides = "example-slides"` references `content/slides/example-slides.md`.
-#   Otherwise, set `slides = ""`.
-slides: ""
-
-# Projects (optional).
-#   Associate this post with one or more of your projects.
-#   Simply enter your project's folder or file name without extension.
-#   E.g. `projects = ["internal-project"]` references `content/project/deep-learning/index.md`.
-#   Otherwise, set `projects = []`.
-projects: []
-#   - example
+title: Directional thermal diffusivity of additive manufactured thin sheets
+short_title: Thermal diffusivity of printed steel, ISIEA 2024
+seo_title: "ISIEA 2024, Bolzano: diffusivity of printed steel | Luca Santoro"
+description: "Talk at ISIEA 2024 in Bolzano on measuring the directional thermal diffusivity of additively manufactured magnetic steel with lock-in laser thermography."
+event: International Symposium on Industrial Engineering and Automation (ISIEA 2024)
+when: 19–21 June 2024
+place: Bolzano, Italy
+role: Speaker
+summary: Lock-in laser thermography measures how heat treatment changes additively manufactured magnetic steel.
+photo_alt: Presenting at ISIEA 2024 in Bolzano
+date: 2024-06-19
+lastmod: 2026-12-16
+papers: [11583-2993527]
 ---
+
+Two sheets of additively manufactured magnetic steel, one as built and one heat treated, were tested with lock-in laser thermography. The phase delay of the surface temperature gives the thermal diffusivity in each direction. After heat treatment the slope of the phase curve changed, which points to a change in diffusivity and thermal conductivity.

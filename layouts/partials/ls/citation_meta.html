@@ -1,0 +1,17 @@
+{{- $t := index .Params.publication_types 0 }}
+<meta name="citation_title" content="{{ .Title | plainify }}">
+{{- range .Params.authors }}
+<meta name="citation_author" content="{{ . }}">
+{{- end }}
+<meta name="citation_publication_date" content="{{ .Date.Format "2006/01/02" }}">
+{{- if eq $t "article-journal" }}
+<meta name="citation_journal_title" content="{{ .Params.publication }}">
+{{- else if eq $t "paper-conference" }}
+<meta name="citation_conference_title" content="{{ .Params.publication }}">
+{{- else if eq $t "thesis" }}
+<meta name="citation_dissertation_institution" content="Politecnico di Torino">
+{{- end }}
+{{- with .Params.doi }}
+<meta name="citation_doi" content="{{ . }}">
+{{- end }}
+<meta name="citation_language" content="{{ .Params.content_lang | default "en" }}">

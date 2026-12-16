@@ -1,0 +1,119 @@
+@font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("../fonts/source-serif-4-latin-wght-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+:root{--bg:#fff;--panel:#f4f5f8;--ink:#1a1d29;--soft:#565c70;--line:#dcdfe7;--link:#164a94;--mark:#8c1d6b;--focus:#164a94;color-scheme:light;
+/* The ironbow scale of an infrared camera, cold to hot. */
+--iron:linear-gradient(90deg,#15063b,#4b0a7d 18%,#8c1d6b 36%,#cf3d3d 55%,#f08022 74%,#fbc93a 90%,#fff3b0)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12141b;--panel:#1b1e28;--ink:#e8eaf1;--soft:#a4aabd;--line:#2e3342;--link:#93bbf5;--mark:#e58fc6;--focus:#93bbf5;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#12141b;--panel:#1b1e28;--ink:#e8eaf1;--soft:#a4aabd;--line:#2e3342;--link:#93bbf5;--mark:#e58fc6;--focus:#93bbf5;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.62 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;text-rendering:optimizeLegibility}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,1.45rem + 2.2vw,3rem);letter-spacing:-.012em}
+h2{font-size:clamp(1.45rem,1.25rem + .8vw,1.85rem)}
+h3{font-size:1.18rem;line-height:1.35}
+p,ul,ol,dl,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:2px}
+img{max-width:100%;height:auto;display:block}
+.wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--bg);padding:.6rem 1rem;z-index:9}
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top::before{content:"";display:block;height:5px;background:var(--iron)}
+.top-in{display:flex;align-items:center;gap:.25rem 2rem;min-height:4rem;flex-wrap:wrap}
+.brand{font:600 1.2rem/1 "Source Serif 4",Georgia,serif;color:var(--ink);text-decoration:none;margin-right:auto;padding:.6rem 0}
+.top nav ul{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+.top nav a{display:block;padding:.7rem 0;color:var(--ink);text-decoration:none;font-size:1rem}
+.top nav a:hover{color:var(--link);text-decoration:underline}
+.top nav a[aria-current]{box-shadow:inset 0 -2px 0 var(--mark)}
+.tools{display:flex;align-items:center;gap:.25rem}
+.lang{font-size:1rem;padding:.6rem .5rem}
+.ico{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;background:none;border:0;color:var(--ink);cursor:pointer;border-radius:50%}
+.ico:hover{background:var(--panel)}
+.ico svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.ico .half{fill:currentColor;stroke:none}
+@media (max-width:60rem){.top-in{padding-block:.35rem}.top nav{order:3;width:100%;border-top:1px solid var(--line)}.top nav ul{gap:0 1.35rem}.top nav a{padding:.6rem 0}}
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(2.5rem,5vw,4rem)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,19rem);gap:2rem clamp(2rem,6vw,5rem);align-items:center}
+.hero h1{font-size:clamp(2.5rem,1.7rem + 3.4vw,4rem)}
+.role{font-size:1.2rem;line-height:1.5;color:var(--soft);margin-top:.9rem;max-width:34em}
+.bio{margin-top:1.4rem;max-width:36em;font-size:1.14rem}
+.bio p+p{margin-top:.9rem}
+.portrait{border-radius:4px;width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
+.btn{display:inline-block;padding:.62rem 1.15rem;border:1px solid var(--link);border-radius:4px;text-decoration:none;font-weight:600;color:var(--link)}
+.btn.main{background:var(--link);color:var(--bg)}
+.btn:hover{text-decoration:underline}
+.ids{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin-top:1.5rem}
+@media (max-width:46rem){.hero-in{grid-template-columns:1fr}.hero figure{max-width:13rem;order:-1}}
+.sec{padding:clamp(2.5rem,5vw,4rem) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 2rem;margin-bottom:1.9rem}
+.lead{color:var(--soft);max-width:42em;margin-top:.8rem;font-size:1.12rem}
+.areas{display:grid;gap:clamp(2rem,4vw,3rem)}
+.area{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:1.25rem clamp(1.5rem,4vw,3rem);align-items:start}
+.area img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--panel);border-radius:4px}
+.area.dark img{background:#000}
+figcaption{font-size:.92rem;line-height:1.45;color:var(--soft);margin-top:.5rem}
+.area p{margin-top:.5rem;max-width:40em}
+.area .rel{margin-top:.8rem;font-size:1rem}
+.area .rel li{padding-left:1rem;border-left:2px solid var(--line);margin-top:.4rem;max-width:42em}
+@media (max-width:46rem){.area{grid-template-columns:1fr}.area figure{max-width:20rem}}
+.pubs>li{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:0 1rem;padding:1.05rem 0;border-top:1px solid var(--line)}
+.pubs>li:first-child{border-top:0;padding-top:0}
+.pubs .y{color:var(--soft);font-variant-numeric:tabular-nums}
+.pubs .t{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.13rem;line-height:1.38}
+.pubs .t a{color:var(--ink);text-decoration:none}.pubs .t a:hover{color:var(--link);text-decoration:underline}
+.au{color:var(--soft);margin-top:.2rem}.au b{color:var(--ink);font-weight:600}
+.ve{margin-top:.1rem}.ve i{font-family:"Source Serif 4",Georgia,serif}
+.lk{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;margin-top:.25rem}
+.lk a{padding:.2rem 0}
+@media (max-width:34rem){.pubs>li{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(2rem,5vw,4rem)}
+@media (max-width:50rem){.two{grid-template-columns:1fr}}
+.rows>li{padding:.8rem 0;border-top:1px solid var(--line)}.rows>li:first-child{border-top:0;padding-top:0}
+.when{display:block;color:var(--soft);font-size:.98rem}
+.therness{background:var(--panel);border-top:0}
+.therness p{max-width:42em;margin-top:.8rem}
+.page{padding:clamp(2.25rem,5vw,3.75rem) 0 clamp(3rem,6vw,5rem)}
+.page-head{margin-bottom:2.25rem}
+.crumb{font-size:1rem;margin-bottom:.9rem}
+.prose{max-width:42em}
+.prose>*+*{margin-top:1rem}.prose h2{margin-top:2.4rem}.prose h3{margin-top:1.8rem}
+.prose ul{list-style:disc;padding-left:1.25rem}.prose li+li{margin-top:.35rem}
+.block{margin-top:3rem}.block>h2{margin-bottom:1.2rem}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.55rem 1.5rem;margin:1.75rem 0}
+.facts dt{color:var(--soft)}.facts dd{margin:0}
+@media (max-width:34rem){.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:.7rem}}
+.tagl{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+pre{background:var(--panel);padding:1rem 1.2rem;border-radius:4px;overflow-x:auto;font-size:.92rem;line-height:1.5}
+.cv>li{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:0 1.5rem;padding:.95rem 0;border-top:1px solid var(--line)}
+.cv .w{color:var(--soft)}
+.cv p{margin-top:.15rem}.cv .d{color:var(--soft)}
+@media (max-width:40rem){.cv>li{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17.5rem,1fr));gap:2.5rem 2rem}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px;background:var(--panel)}
+.cards.duo{grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr))}
+.card h3{margin-top:.9rem}.card h3 a{color:var(--ink);text-decoration:none}.card h3 a:hover{color:var(--link);text-decoration:underline}
+.card p{margin-top:.35rem}
+.pic{margin:2rem 0;max-width:42em}.pic img{border-radius:4px;max-height:36rem;width:auto}
+.art>li{padding:1.6rem 0;border-top:1px solid var(--line);max-width:46em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.art h2{font-size:1.35rem;margin:0}.art p{margin-top:.5rem}
+input[type=search]{font:inherit;width:100%;max-width:34rem;padding:.75rem 1rem;border:1px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--ink)}
+.hits{margin-top:1.5rem;max-width:46em}.hits li{padding:1rem 0;border-top:1px solid var(--line)}.hits mark{background:none;color:inherit;font-weight:700}
+.foot{border-top:1px solid var(--line);padding:2.75rem 0 2rem;margin-top:0}
+.foot-in{display:flex;flex-wrap:wrap;gap:1.5rem 4rem;justify-content:space-between}
+.foot-name{font:600 1.2rem/1.4 "Source Serif 4",Georgia,serif}
+.foot p+p{margin-top:.4rem}
+.foot-links{display:grid;grid-template-columns:repeat(2,max-content);gap:.1rem 2.5rem}.foot-links a{display:inline-block;padding:.25rem 0}
+.foot-end{color:var(--soft);margin-top:1.75rem;font-size:.98rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{@page{size:A4;margin:16mm 16mm 18mm}
+:root,:root[data-theme=dark]{--bg:#fff;--panel:#fff;--ink:#14161f;--soft:#4b5062;--line:#cfd3dc;--link:#164a94}
+body{font-size:10pt;line-height:1.42}h1{font-size:22pt}h2{font-size:13.5pt;break-after:avoid}h3{font-size:10.5pt}
+.top,.foot,.skip,.noprint{display:none}.wrap{width:100%}.page{padding:0}.page-head{margin-bottom:5mm}
+.block{margin-top:6mm}.block>h2{margin-bottom:2mm;border-bottom:1px solid var(--mark);padding-bottom:1mm}
+.cv>li{grid-template-columns:32mm 1fr;padding:1.6mm 0;break-inside:avoid;border:0}.lead{font-size:10pt}
+.pubs>li{grid-template-columns:12mm 1fr;padding:1.5mm 0;break-inside:avoid;border:0}.pubs .t{font-size:10pt}a{text-decoration:none}}

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="wrap page"><header class="page-head"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div></header>
+<section><h2 style="margin-bottom:1.2rem">Sessions and symposia chaired</h2>
+<ul class="cv">{{ range (where .RegularPages "Params.chair" true).ByDate.Reverse }}<li><span class="w">{{ .Params.when }}</span><div><h3><a href="{{ .RelPermalink }}">{{ .Params.event }}</a></h3><p class="d">{{ .Params.place }}</p><p>{{ .Params.summary }}</p></div></li>{{ end }}</ul></section>
+<section class="block"><h2>Talks</h2>{{ partial "ls/cards.html" (dict "pages" (where .RegularPages "Params.chair" "ne" true).ByDate.Reverse "page_fit" false "duo" true) }}</section>
+<section class="block"><h2>Conference presentations</h2>
+<p class="lead" style="margin:0 0 1.2rem">Conferences where my co-authors or I presented a paper.</p>
+<ul class="cv">{{ range site.Data.conferences }}<li><span class="w">{{ .when }}</span><div><h3>{{ .name }}</h3><p class="d">{{ .place }}</p><ul>{{ range .papers }}{{ with site.GetPage (printf "/publication/%s" .) }}<li><a href="{{ .RelPermalink }}"{{ with .Params.content_lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</a></li>{{ else }}{{ errorf "missing %s" . }}{{ end }}{{ end }}</ul></div></li>{{ end }}</ul></section>
+<section class="block"><h2>Seminars and outreach</h2>
+<ul class="cv">{{ range site.Data.cv.outreach }}<li><span class="w">{{ .when }}</span><div><span{{ with .lang }} lang="{{ . }}"{{ end }}>{{ .text }}</span></div></li>{{ end }}</ul></section>
+</div>
+{{ end }}

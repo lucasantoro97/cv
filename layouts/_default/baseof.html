@@ -1,0 +1,13 @@
+<!doctype html>
+{{- $l := .Params.page_lang | default "en" }}
+<html lang="{{ $l }}">
+{{ partial "site_head" . }}
+<body>
+<a class="skip" href="#main">{{ if eq $l "it" }}Vai al contenuto{{ else }}Skip to content{{ end }}</a>
+{{ partial "ls/header.html" . }}
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "ls/footer.html" . }}
+</body>
+</html>

@@ -1,0 +1,5 @@
+<div class="cards{{ if .duo }} duo{{ end }}">{{ range .pages }}
+<article class="card">{{ $im := .Resources.GetMatch "featured*" }}{{ with .Params.card_image }}{{ $im = resources.Get . }}{{ end }}{{ with $im }}{{ if $.page_fit }}{{ $f := .Fit "720x480 webp q82 #ffffff" }}<img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" loading="lazy" alt="">{{ else }}{{ $f := .Fill "720x480 Center webp q80" }}<img src="{{ $f.RelPermalink }}" width="720" height="480" loading="lazy" alt="">{{ end }}{{ end }}
+<h3><a href="{{ .RelPermalink }}">{{ .Params.short_title | default .Title }}</a></h3>
+<p class="when">{{ .Params.when }}{{ with .Params.place }}, {{ . }}{{ end }}</p>
+<p>{{ .Params.summary }}</p></article>{{ end }}</div>

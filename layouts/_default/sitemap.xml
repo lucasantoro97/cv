@@ -1,0 +1,7 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{{- range site.Pages }}{{ if and .Permalink (not .Params.noindex) (not .Params.canonical) (ne .Kind "taxonomy") }}
+<url><loc>{{ .Permalink }}</loc>{{ if not .Lastmod.IsZero }}<lastmod>{{ .Lastmod.Format "2006-01-02" }}</lastmod>{{ end }}
+{{- if or .IsHome .Params.alternate_home }}<xhtml:link rel="alternate" hreflang="en" href="{{ site.Home.Permalink }}"/><xhtml:link rel="alternate" hreflang="it" href="{{ "it/" | absURL }}"/>{{ end }}</url>
+{{- end }}{{ end }}
+</urlset>

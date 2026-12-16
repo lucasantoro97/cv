@@ -1,0 +1,32 @@
+- name: Active thermography of welded joints
+  name_it: Termografia attiva dei giunti saldati
+  en: A laser or an induction source heats the joint, an infrared camera records how the heat spreads, and frequency analysis turns the recording into a measure of the weld. I use it to size the nugget of resistance spot welds, to read microstructure and to identify residual stresses without cutting the part.
+  it: "Un laser o un induttore scalda il giunto, una termocamera registra come si diffonde il calore e l'analisi in frequenza trasforma la ripresa in una misura della saldatura. La uso per misurare il nocciolo delle saldature a punti, leggere la microstruttura e identificare le tensioni residue senza sezionare il pezzo."
+  pubs: [11583-2990623, 11583-2984743, 11583-2980995]
+  fig: "project/NDTxW"
+  cap: "Thermal map from an active thermography test on a welded joint"
+  cap_it: "Mappa termica da una prova di termografia attiva su un giunto saldato"
+- name: In-process weld monitoring
+  name_it: Monitoraggio della saldatura in processo
+  en: Infrared cameras that watch the weld while it is being made, so that a flaw shows up during the pass and not at final inspection. This line of work started with manual and gas metal arc welding and moved to robotic cells.
+  it: "Termocamere che osservano la saldatura mentre si forma, così un difetto emerge durante la passata e non al controllo finale. Questa linea è partita dai processi SMAW e GMAW ed è arrivata alle celle robotizzate."
+  pubs: [11583-2981007, 11583-3000572]
+  fig: "asset:media/weld-infrared-frame.png"
+  cap: "Infrared frame of a weld in progress: the pool under the torch and the bead cooling behind it (Therness)"
+  cap_it: "Fotogramma a infrarossi di una saldatura: il bagno sotto la torcia e il cordone che si raffredda (Therness)"
+- name: Machine learning on thermal data
+  name_it: Machine learning su dati termici
+  en: Models that learn from physics as well as from pixels. Cooling laws become features, phase and amplitude gradients become images, and the result stays interpretable for the inspector who has to sign it.
+  it: "Modelli che imparano dalla fisica oltre che dai pixel: le leggi di raffreddamento diventano feature, i gradienti di fase e ampiezza diventano immagini e il risultato resta interpretabile per l'ispettore che lo firma."
+  pubs: [11583-2998636, razza-2025]
+  fig: "publication/11583-2990623"
+  cap: "Network that estimates nugget and corona bond size from phase and amplitude gradient maps"
+  cap_it: "Rete che stima il diametro del nocciolo e del corona bond dalle mappe dei gradienti di fase e ampiezza"
+- name: Fatigue and material characterisation
+  name_it: Fatica e caratterizzazione dei materiali
+  en: The heat a specimen dissipates under cyclic load gives a fast estimate of its fatigue limit. The same measurements characterise additively manufactured steels, magnetic shielding materials and the wood of historical structures.
+  it: "Il calore dissipato da un provino sotto carico ciclico permette una stima rapida del limite di fatica. Le stesse misure caratterizzano acciai da manifattura additiva, materiali per schermi magnetici e il legno di strutture storiche."
+  pubs: [11583-2988863, 11583-2998620]
+  fig: "publication/11583-2988863"
+  cap: "Infrared image of a specimen during a fatigue test"
+  cap_it: "Immagine a infrarossi di un provino durante una prova di fatica"

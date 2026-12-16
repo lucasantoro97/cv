@@ -1,0 +1,4 @@
+{{ define "main" }}
+<div class="wrap page"><header class="page-head"><h1>Research topics</h1></header>
+<ul class="rows">{{ range .Data.Terms.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>{{ end }}</ul></div>
+{{ end }}

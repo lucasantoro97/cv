@@ -1,0 +1,145 @@
+# Facts behind the CV page, the Italian profile and the PDF. Source: PoliTo staff page, IRIS, ORCID.
+positions:
+  - title: Assistant Professor (fixed-term, RTD-A)
+    title_it: Ricercatore a tempo determinato (RTD-A)
+    org: Politecnico di Torino, Department of Mechanical and Aerospace Engineering (DIMEAS)
+    org_it: Politecnico di Torino, Dipartimento di Ingegneria Meccanica e Aerospaziale (DIMEAS)
+    url: https://www.polito.it/en/staff?p=luca.santoro
+    when: Oct 2024 – present
+    when_it: ott 2024 – oggi
+    text: Research on non-destructive testing of welded joints, active thermography, machine learning for inspection and in-process weld monitoring. Scientific sector IIND-03/A, Machine Design.
+    text_it: Ricerca su controlli non distruttivi dei giunti saldati, termografia attiva, machine learning per l'ispezione e monitoraggio della saldatura in processo. Settore IIND-03/A, Progettazione meccanica e costruzione di macchine.
+  - title: Co-founder and CEO
+    title_it: Cofondatore e CEO
+    org: Therness S.r.l., spin-off of Politecnico di Torino
+    org_it: Therness S.r.l., spin-off del Politecnico di Torino
+    url: https://www.therness.com/
+    when: Apr 2024 – present
+    when_it: apr 2024 – oggi
+    text: Weld monitoring systems that combine thermal cameras, vision and machine learning. Project started in April 2024, company incorporated in February 2025.
+    text_it: Sistemi di monitoraggio della saldatura che uniscono termocamere, visione e machine learning. Progetto avviato ad aprile 2024, società costituita a febbraio 2025.
+  - title: Visiting researcher
+    title_it: Visiting researcher
+    org: Technical University of Munich
+    org_it: Technical University of Munich
+    when: "2023"
+    when_it: "2023"
+    text: Fatigue of additively manufactured stainless steel for civil applications, and an iterative thermographic method to estimate the fatigue limit.
+    text_it: Fatica di acciai inossidabili da manifattura additiva per applicazioni civili e metodo termografico iterativo per stimare il limite di fatica.
+  - title: Engineering consultant
+    title_it: Ingegnere libero professionista
+    org: Own engineering practice
+    org_it: Studio di ingegneria
+    when: 2020 – 2024
+    when_it: 2020 – 2024
+    text: Fracture mechanics, finite element analysis and technical computing in Python.
+    text_it: Meccanica della frattura, analisi agli elementi finiti e calcolo tecnico in Python.
+  - title: Research fellow
+    title_it: Borsista di ricerca
+    org: Politecnico di Torino
+    org_it: Politecnico di Torino
+    when: 2019 – 2020
+    when_it: 2019 – 2020
+    text: Design and testing of mechanical drive components, thermography and damping materials.
+    text_it: Progettazione e sperimentazione di organi di trasmissione, termografia e materiali smorzanti.
+  - title: Intern
+    title_it: Tirocinio
+    org: ADES Group
+    org_it: ADES Group
+    when: 2019, 2021
+    when_it: 2019, 2021
+    text: Risk-based inspection to API 580 and API 581; residual stress detection in steel welds with active thermography.
+    text_it: Risk-based inspection secondo API 580 e API 581; rilievo delle tensioni residue in saldature d'acciaio con termografia attiva.
+education:
+  - title: PhD in Mechanical Engineering, XXXVII cycle
+    title_it: Dottorato di ricerca in Ingegneria Meccanica, XXXVII ciclo
+    org: Politecnico di Torino
+    when: 2021 – 2025
+    text: "Thesis: Active thermography as non destructive evaluation technique for welded joints, 3 April 2025. Supervisors: Raffaella Sesana and Francesca Maria Curà."
+    text_it: "Tesi: Active thermography as non destructive evaluation technique for welded joints, 3 aprile 2025. Supervisori: Raffaella Sesana e Francesca Maria Curà."
+    link: publication/11583-3000629/
+  - title: MSc in Mechanical Engineering, 110/110
+    title_it: Laurea magistrale in Ingegneria Meccanica, 110/110
+    org: Politecnico di Torino
+    when: 2019 – 2021
+  - title: BSc in Mechanical Engineering, 102/110
+    title_it: Laurea triennale in Ingegneria Meccanica, 102/110
+    org: Politecnico di Torino
+    when: 2016 – 2019
+qualifications:
+  - {when: "2024", text: "Thermographic testing (TT), Level 3, ISO 9712", text_it: "Prove termografiche (TT), livello 3, ISO 9712"}
+  - {when: "2024", text: "Nominated examiner for thermographic testing, ISO 9712 Levels 1, 2 and 3 (nominated July 2024)", text_it: "Nomina a esaminatore per le prove termografiche, ISO 9712 livelli 1, 2 e 3 (luglio 2024)"}
+  - {when: "2022", text: "CSWIP 3.0, The Welding Institute", text_it: "CSWIP 3.0, The Welding Institute"}
+  - {when: "2019", text: "Registered engineer, Ordine degli Ingegneri della Provincia di Siracusa", text_it: "Iscrizione all'Ordine degli Ingegneri della Provincia di Siracusa"}
+patents:
+  - name: Non-destructive testing of welded joints by active thermography
+    name_it: Metodologia per il controllo non distruttivo di giunti saldati tramite termografia attiva
+    who: M. De Maddis, V. Razza, L. Santoro
+    scope: national and international
+    scope_it: nazionale e internazionale
+    page: publication/11583-2984801/
+  - name: Identification of residual stresses in materials and components by active thermography
+    name_it: Metodologia di identificazione delle tensioni residue su materiali e componenti mediante tecniche di termografia attiva
+    who: L. Corsaro, F. M. Curà, L. Santoro, R. Sesana
+    scope: national and international
+    scope_it: nazionale e internazionale
+    page: publication/11583-2984813/
+  - name: Increasing the thermal conductivity of wood-based material by thermo-chemical-physical treatment
+    name_it: Metodologia per l'aumento della conducibilità termica di materiale di tipo legnoso tramite trattamento termo-chimico-fisico
+    who: L. Santoro, R. Sesana
+    scope: national
+    scope_it: nazionale
+awards:
+  - {when: "2024", text: "Start Cup Piemonte e Valle d'Aosta, finalist prize with the Therness project", text_it: "Start Cup Piemonte e Valle d'Aosta, premio finalista con il progetto Therness", page: event/startcup24/}
+service:
+  - {when: 2025 – present, when_it: 2025 – oggi, text: "Editorial Board member, Thermo (MDPI)", text_it: "Membro dell'Editorial Board, Thermo (MDPI)"}
+  - {when: 2025 – 2026, when_it: 2025 – 2026, text: "Guest Editor, Thermo (MDPI)", text_it: "Guest Editor, Thermo (MDPI)"}
+  - {when: "2026", text: "Session chair, European Conference on Non-Destructive Testing (ECNDT 2026), Verona", text_it: "Session chair, European Conference on Non-Destructive Testing (ECNDT 2026), Verona", page: event/ecndt26/}
+  - {when: "2025", text: "Co-chair of a thematic symposium on welded structures, 6th International Conference on Structural Integrity (ICSI2025), Funchal", text_it: "Co-chair del simposio tematico sulle strutture saldate, 6th International Conference on Structural Integrity (ICSI2025), Funchal", page: event/icsi24_symposia/}
+  - {when: "", text: "Reviewer for NDT & E International, Archives of Civil and Mechanical Engineering, Materials, Journal of Manufacturing and Materials Processing, Crystals, Processes and Sustainability", text_it: "Revisore per NDT & E International, Archives of Civil and Mechanical Engineering, Materials, Journal of Manufacturing and Materials Processing, Crystals, Processes e Sustainability"}
+memberships:
+  - {when: 2025 – present, when_it: 2025 – oggi, text: "SPIE, the international society for optics and photonics", text_it: "SPIE, the international society for optics and photonics"}
+  - {when: 2024 – present, when_it: 2024 – oggi, text: "AIPnD working group on NDT in additive manufacturing", text_it: "Gruppo di lavoro AIPnD sulle prove non distruttive in additive manufacturing"}
+  - {when: 2022 – present, when_it: 2022 – oggi, text: "AIPnD, Italian society for non-destructive testing", text_it: "AIPnD, Associazione Italiana Prove non Distruttive"}
+  - {when: 2021 – present, when_it: 2021 – oggi, text: "AIAS, Italian society for mechanical design and stress analysis", text_it: "AIAS, Società scientifica italiana di progettazione meccanica e costruzione di macchine"}
+outreach:
+  - {when: "2026", lang: it, text: "V Giornata di Studio MEAS"}
+  - {when: "2026", lang: it, text: "Metodi termografici nella caratterizzazione di materiali e componenti"}
+  - {when: "2026", lang: it, text: "I controlli non distruttivi e la termografia per il legno"}
+  - {when: "2025", lang: it, text: "PoliTO per le Imprese: saldature più sicure con il controllo in linea della temperatura"}
+  - {when: "2025", text: "Thermal phenomena related to stress in materials"}
+  - {when: "2025", lang: it, text: "Evento Rete in Tour, Thales"}
+teaching:
+  - course: Costruzione di macchine
+    course_en: Machine design
+    level: MSc in Mechanical Engineering
+    level_it: Laurea magistrale in Ingegneria Meccanica
+    years: 2025/26 and 2026/27
+    years_it: 2025/26 e 2026/27
+    url: "https://didattica.polito.it/pls/portal30/sviluppo.guide.visualizza?p_cod_ins=12ALPYJ&p_a_acc=2027"
+  - course: Manufacturing and assembly technologies
+    level: BSc in Automotive Engineering
+    level_it: Laurea triennale in Ingegneria dell'Autoveicolo
+    years: 2025/26 and 2026/27
+    years_it: 2025/26 e 2026/27
+    url: "https://didattica.polito.it/pls/portal30/sviluppo.guide.visualizza?p_cod_ins=01OFWLN&p_a_acc=2027"
+  - course: "Challenge@PoliTo by Firms: Fibercop, monitoraggio pali"
+    level: MSc in Engineering and Management
+    level_it: Laurea magistrale in Ingegneria Gestionale
+    years: 2025/26
+    url: "https://didattica.polito.it/pls/portal30/sviluppo.guide.visualizza?p_cod_ins=01VYKPH&p_a_acc=2026"
+  - course: "Challenge@PoliTo by Firms: NODES Spoke 7 / TOSA"
+    level: MSc in Engineering and Management
+    level_it: Laurea magistrale in Ingegneria Gestionale
+    years: 2023/24
+    url: "https://didattica.polito.it/pls/portal30/sviluppo.guide.visualizza?p_cod_ins=01HRYPH&p_a_acc=2024"
+languages: {en: "Italian (native), English (fluent), Spanish (basic)", it: "Italiano (madrelingua), inglese (fluente), spagnolo (base)"}
+profiles:
+  - {name: Google Scholar, url: "https://scholar.google.com/citations?user=xgJHkPcAAAAJ"}
+  - {name: ORCID, url: "https://orcid.org/0000-0003-3135-4920"}
+  - {name: Scopus, url: "https://www.scopus.com/authid/detail.uri?authorId=59099828600"}
+  - {name: IRIS PoliTo, url: "https://iris.polito.it/cris/rp/rp104000"}
+  - {name: PoliTo staff page, name_it: Pagina PoliTo, url: "https://www.polito.it/en/staff?p=luca.santoro", url_it: "https://www.polito.it/personale?p=luca.santoro"}
+  - {name: LinkedIn, url: "https://www.linkedin.com/in/luca-santoro-b16699151/"}
+  - {name: ResearchGate, url: "https://www.researchgate.net/profile/Luca-Santoro-6"}
+  - {name: GitHub, url: "https://github.com/lucasantoro97"}

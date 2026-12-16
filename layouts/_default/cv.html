@@ -1,0 +1,24 @@
+{{ define "main" }}{{- $d := site.Data.cv -}}{{- $pdf := eq hugo.Environment "cvpdf" -}}
+<div class="wrap page" data-pagefind-body><header class="page-head"><h1>{{ if $pdf }}Luca Santoro{{ else }}{{ .Title }}{{ end }}</h1>
+{{- if $pdf }}<p class="lead">Assistant Professor, Politecnico di Torino (DIMEAS), corso Duca degli Abruzzi 24, 10129 Torino, Italy<br><a href="mailto:luca.santoro@polito.it">luca.santoro@polito.it</a> · <a href="{{ site.Home.Permalink }}">lucasantoro97.github.io/cv</a> · ORCID <a href="https://orcid.org/0000-0003-3135-4920">0000-0003-3135-4920</a></p>{{ end }}
+<div class="lead">{{ .Content }}</div>
+<p class="acts noprint"><a class="btn main" href="{{ "uploads/resume.pdf" | relURL }}">Download the CV as PDF</a></p></header>
+<section class="block"><h2>Positions</h2><ul class="cv">{{ range $d.positions }}<li><span class="w">{{ .when }}</span><div><h3>{{ .title }}</h3><p class="d">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .org }}{{ with .url }}</a>{{ end }}</p><p>{{ .text }}</p></div></li>{{ end }}</ul></section>
+<section class="block"><h2>Education</h2><ul class="cv">{{ range $d.education }}<li><span class="w">{{ .when }}</span><div><h3>{{ .title }}</h3><p class="d">{{ .org }}</p>{{ with .text }}<p>{{ . }}</p>{{ end }}{{ with .link }}<p class="noprint"><a href="{{ . | relURL }}">Read the thesis</a></p>{{ end }}</div></li>{{ end }}</ul></section>
+<section class="block"><h2>Professional qualifications</h2><ul class="cv">{{ range $d.qualifications }}{{ partial "ls/cvrow.html" . }}{{ end }}</ul></section>
+<section class="block"><h2>Editorial work and scientific service</h2><ul class="cv">{{ range $d.service }}{{ partial "ls/cvrow.html" . }}{{ end }}</ul></section>
+<section class="block"><h2>Teaching</h2><ul class="cv">{{ range $d.teaching }}<li><span class="w">{{ .years }}</span><div><span lang="it">{{ .course }}</span>{{ with .course_en }} ({{ . }}){{ end }}, {{ .level }}</div></li>{{ end }}</ul></section>
+<section class="block"><h2>Patents</h2><ul class="cv">{{ range $d.patents }}<li><span class="w">{{ strings.FirstUpper .scope }}</span><div>{{ with .page }}<a href="{{ . | relURL }}">{{ end }}{{ .name }}{{ with .page }}</a>{{ end }}<p class="d">{{ .who }}</p></div></li>{{ end }}</ul></section>
+<section class="block"><h2>Awards</h2><ul class="cv">{{ range $d.awards }}{{ partial "ls/cvrow.html" . }}{{ end }}</ul></section>
+<section class="block"><h2>Memberships</h2><ul class="cv">{{ range $d.memberships }}{{ partial "ls/cvrow.html" . }}{{ end }}</ul></section>
+<section class="block"><h2>Languages</h2><p>{{ $d.languages.en }}</p></section>
+{{- if $pdf }}
+{{- range slice (slice "article-journal" "Journal articles") (slice "paper-conference" "Conference papers") }}
+<section class="block"><h2>{{ index . 1 }}</h2><ol class="pubs">{{ range (where (where site.RegularPages "Section" "publication") "Params.publication_types" "intersect" (slice (index . 0))).ByDate.Reverse }}<li><span class="y">{{ .Date.Format "2006" }}</span><div><b class="t">{{ .Title }}</b><p class="au">{{ partial "ls/authors.html" (dict "authors" .Params.authors "lang" "en") }}</p><p class="ve"><i>{{ .Params.publication }}</i>{{ with .Params.publication_detail }}, {{ . }}{{ end }}{{ with .Params.doi }}. <a href="https://doi.org/{{ . }}">doi.org/{{ . }}</a>{{ end }}</p></div></li>{{ end }}</ol></section>
+{{- end }}
+<section class="block"><h2>Articles for a general audience</h2><ul class="cv">{{ range site.Data.writing }}<li><span class="w">{{ (time.AsTime .date).Format "January 2006" }}</span><div><a href="{{ .url }}" lang="it">{{ .title }}</a>, Comunità di Connessioni{{ with .with }}, with {{ . }}{{ end }}</div></li>{{ end }}</ul></section>
+{{- else }}
+<section class="block"><h2>Publications</h2><p>The full list, with DOIs and open access copies, is on the <a href="{{ "publication/" | relURL }}">publications page</a>.</p></section>
+{{- end }}
+</div>
+{{ end }}

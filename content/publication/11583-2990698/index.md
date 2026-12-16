@@ -1,15 +1,18 @@
 ---
-title: TERMOGRAFIA ATTIVA E PASSIVA PER LA CARATTERIZZAZIONE DEL DANNEGGIAMENTO A
-  FATICA DELL'ACCIAIO 25CRMO4
+title: "Termografia attiva e passiva per la caratterizzazione del danneggiamento a fatica dell'acciaio 25CrMo4"
 authors:
-- Luca Santoro
-- Raffaella Sesana
-date: '2023-01-01'
-publishDate: '2024-08-21T11:20:41.092645Z'
+  - "Luca Santoro"
+  - "Raffaella Sesana"
+date: 2023-09-01
+lastmod: 2026-12-16
+date_precision: year
 publication_types:
-- paper-conference
-publication: '*AIAS2023*'
-links:
-- name: URL
-  url: https://www.aiasnet.it/AIAS2023/programma_sommari.html
+  - paper-conference
+publication: "AIAS 2023, 52nd national conference of the Italian society for mechanical design"
+handle: "11583/2990698"
+tags:
+  - Fatigue
+  - Active thermography
+content_lang: it
+reading_time: false
 ---

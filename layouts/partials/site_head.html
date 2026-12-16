@@ -1,0 +1,56 @@
+{{- $l := .Params.page_lang | default "en" -}}
+{{- $title := .Params.seo_title -}}
+{{- if not $title -}}{{- $title = printf "%s | Luca Santoro" (.Title | plainify) -}}{{- end -}}
+{{- $desc := .Params.description | default .Params.summary -}}
+{{- if and (not $desc) .Params.abstract -}}{{- $desc = .Params.abstract | plainify | truncate 200 -}}{{- end -}}
+{{- if and (not $desc) (eq .Type "publication") .IsPage -}}{{- $desc = printf "%s. %s, %s. %s." (.Title | plainify | truncate 90) (delimit (first 3 .Params.authors) ", ") (.Date.Format "2006") .Params.publication -}}{{- end -}}
+{{- if and (not $desc) (eq .Kind "term") -}}{{- $desc = printf "Journal articles, conference papers and theses by Luca Santoro on %s, with DOI and open access copies." (lower .Title) -}}{{- end -}}
+{{- if eq .Kind "taxonomy" -}}{{- $desc = "Research topics in the publications of Luca Santoro, from active thermography and welded joints to fatigue and machine learning." -}}{{- end -}}
+{{- $desc = $desc | default site.Params.marketing.seo.description -}}
+{{- $canonical := .Permalink -}}{{- with .Params.canonical }}{{ $canonical = . | absURL }}{{ end -}}
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="Luca Santoro">
+{{- if or .Params.noindex (in (slice "publication_types" "authors") .Data.Plural) (eq .Kind "404") }}
+<meta name="robots" content="noindex, follow">
+{{- end }}
+<link rel="canonical" href="{{ $canonical }}">
+{{- if or .IsHome .Params.alternate_home }}
+<link rel="alternate" hreflang="en" href="{{ site.Home.Permalink }}">
+<link rel="alternate" hreflang="it" href="{{ "it/" | absURL }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.Home.Permalink }}">
+{{- end }}
+{{- with .OutputFormats.Get "RSS" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $title }}">
+{{- end }}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12141b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="{{ ((resources.Get "media/icon.png").Resize "32x32").RelPermalink }}">
+<link rel="apple-touch-icon" href="{{ ((resources.Get "media/icon.png").Resize "180x180").RelPermalink }}">
+{{- /* Sharing image: the page's own picture, or the portrait card. */ -}}
+{{- $img := resources.Get "media/sharing.jpg" -}}
+{{- with .Resources.GetMatch "*featured*" }}{{ if and (ge .Width 600) (not $.Params.hide_image) (not $.Params.card_image) }}{{ $img = .Fit "1200x1200 jpg #ffffff" }}{{ end }}{{ end }}
+<meta property="og:type" content="{{ if .IsHome }}profile{{ else if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="Luca Santoro">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:locale" content="{{ if eq $l "it" }}it_IT{{ else }}en_GB{{ end }}">
+{{- with $img }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+{{- if and .IsPage (eq .Type "publication") }}{{ partial "ls/citation_meta.html" . }}{{ end }}
+<link rel="preload" href="{{ "fonts/source-sans-3-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/source-serif-4-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{- $css := resources.Get "css/site.css" | resources.ExecuteAsTemplate "css/site.out.css" site | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<script>(function(){try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
+{{ partial "ls/jsonld.html" (dict "page" . "desc" $desc "canonical" $canonical "title" $title "lang" $l) }}
+{{ partialCached "blox-analytics/index" . }}
+</head>

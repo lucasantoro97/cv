@@ -1,0 +1,53 @@
+{{- $p := .page -}}{{- $home := site.Home.Permalink -}}{{- $pid := printf "%s#person" $home -}}
+{{- $ref := dict "@type" "Person" "@id" $pid "name" "Luca Santoro" "url" $home -}}
+{{- $g := slice -}}
+{{- $polito := dict "@type" "CollegeOrUniversity" "name" "Politecnico di Torino" "url" "https://www.polito.it/" "sameAs" "https://ror.org/00bgk9508" -}}
+{{- $therness := dict "@type" "Organization" "name" "Therness S.r.l." "url" "https://www.therness.com/" -}}
+{{- if or $p.IsHome $p.Params.alternate_home -}}
+  {{- $same := slice -}}{{- range site.Data.cv.profiles }}{{ $same = $same | append .url }}{{ end -}}
+  {{- $same = $same | append "https://www.comunitadiconnessioni.org/author/luca-santoro/" "https://www.webofscience.com/wos/author/record/JLM-0277-2023" -}}
+  {{- $portrait := (resources.Get "media/luca-santoro.png").Crop "480x600 Top jpg q85" -}}
+  {{- $person := dict "@type" "Person" "@id" $pid "name" "Luca Santoro" "givenName" "Luca" "familyName" "Santoro"
+      "honorificPrefix" "Dr" "url" $home "mainEntityOfPage" $home "email" "mailto:luca.santoro@polito.it" "image" $portrait.Permalink
+      "jobTitle" (slice "Assistant Professor" "Co-founder and CEO")
+      "description" .desc
+      "worksFor" (slice $polito $therness)
+      "affiliation" (dict "@type" "Organization" "name" "Department of Mechanical and Aerospace Engineering (DIMEAS), Politecnico di Torino" "parentOrganization" $polito)
+      "alumniOf" $polito
+      "identifier" (slice (dict "@type" "PropertyValue" "propertyID" "ORCID" "value" "0000-0003-3135-4920") (dict "@type" "PropertyValue" "propertyID" "Scopus Author ID" "value" "59099828600") (dict "@type" "PropertyValue" "propertyID" "ResearcherID" "value" "JLM-0277-2023"))
+      "knowsAbout" (slice "Active thermography" "Non-destructive testing" "Welding process monitoring" "Welded joints" "Machine learning" "Mechanical fatigue" "Additive manufacturing" "Machine design")
+      "knowsLanguage" (slice "it" "en" "es")
+      "memberOf" (slice (dict "@type" "Organization" "name" "SPIE") (dict "@type" "Organization" "name" "AIPnD, Italian society for non-destructive testing") (dict "@type" "Organization" "name" "AIAS, Italian society for mechanical design and stress analysis"))
+      "sameAs" $same -}}
+  {{- $g = $g | append (dict "@type" "ProfilePage" "@id" (printf "%s#page" .canonical) "url" .canonical "name" .title "inLanguage" .lang "dateModified" ($p.Lastmod.Format "2006-01-02") "mainEntity" $person) -}}
+  {{- if $p.IsHome -}}{{- $g = $g | append (dict "@type" "WebSite" "@id" (printf "%s#website" $home) "url" $home "name" "Luca Santoro" "inLanguage" (slice "en" "it") "publisher" (dict "@id" $pid)) -}}{{- end -}}
+{{- else if and $p.IsPage (eq $p.Type "publication") -}}
+  {{- $t := index $p.Params.publication_types 0 -}}
+  {{- $auth := slice -}}{{- range $p.Params.authors }}{{ if eq . "Luca Santoro" }}{{ $auth = $auth | append $ref }}{{ else }}{{ $auth = $auth | append (dict "@type" "Person" "name" .) }}{{ end }}{{ end -}}
+  {{- $type := index (dict "thesis" "Thesis" "patent" "CreativeWork" "article-magazine" "Article") $t | default "ScholarlyArticle" -}}
+  {{- $same := slice (printf "https://hdl.handle.net/%s" $p.Params.handle) -}}
+  {{- $w := dict "@type" $type "@id" (printf "%s#work" .canonical) "url" .canonical "mainEntityOfPage" .canonical "name" $p.Title "headline" ($p.Title | truncate 110) "author" $auth "inLanguage" ($p.Params.content_lang | default "en") "keywords" (delimit $p.Params.tags ", ") -}}
+  {{- $fmt := index (dict "year" "2006" "month" "2006-01") ($p.Params.date_precision | default "day") | default "2006-01-02" -}}
+  {{- $w = merge $w (dict "datePublished" ($p.Date.Format $fmt)) -}}
+  {{- with $p.Params.doi }}{{ $same = $same | append (printf "https://doi.org/%s" .) }}{{ $w = merge $w (dict "identifier" (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .)) }}{{ end -}}
+  {{- with $p.Params.abstract }}{{ $w = merge $w (dict "abstract" .) }}{{ end -}}
+  {{- with $p.Params.pdf_open }}{{ $w = merge $w (dict "isAccessibleForFree" true "encoding" (dict "@type" "MediaObject" "encodingFormat" "application/pdf" "contentUrl" .)) }}{{ end -}}
+  {{- if eq $t "article-journal" }}{{ $w = merge $w (dict "isPartOf" (dict "@type" "Periodical" "name" $p.Params.publication)) }}{{ else if eq $t "paper-conference" }}{{ $w = merge $w (dict "isPartOf" (dict "@type" "CreativeWork" "name" $p.Params.publication)) }}{{ end -}}
+  {{- $g = $g | append (merge $w (dict "sameAs" $same)) -}}
+{{- else if eq $p.Layout "writing" -}}
+  {{- $it := slice -}}
+  {{- range $i, $a := site.Data.writing -}}
+    {{- $it = $it | append (dict "@type" "ListItem" "position" (add $i 1) "item" (dict "@type" "Article" "headline" $a.title "url" $a.url "datePublished" (time.AsTime $a.date | time.Format "2006-01-02") "inLanguage" "it" "author" $ref "publisher" (dict "@type" "Organization" "name" "Comunità di Connessioni" "url" "https://www.comunitadiconnessioni.org/"))) -}}
+  {{- end -}}
+  {{- $g = $g | append (dict "@type" "CollectionPage" "url" .canonical "name" .title "inLanguage" "en" "about" $ref "mainEntity" (dict "@type" "ItemList" "itemListElement" $it)) -}}
+{{- else if $p.IsPage -}}
+  {{- $g = $g | append (dict "@type" "WebPage" "url" .canonical "name" .title "description" .desc "inLanguage" .lang "author" $ref "dateModified" ($p.Lastmod.Format "2006-01-02")) -}}
+{{- end -}}
+{{- if not (or $p.IsHome $p.Params.alternate_home (eq $p.Kind "404")) -}}
+  {{- $bc := slice (dict "@type" "ListItem" "position" 1 "name" "Luca Santoro" "item" $home) -}}
+  {{- $n := 2 -}}
+  {{- with $p.Parent }}{{ if not .IsHome }}{{ $u := .Permalink }}{{ with .Params.canonical }}{{ $u = . | absURL }}{{ end }}{{ $bc = $bc | append (dict "@type" "ListItem" "position" $n "name" .Title "item" $u) }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+  {{- $bc = $bc | append (dict "@type" "ListItem" "position" $n "name" $p.Title "item" .canonical) -}}
+  {{- $g = $g | append (dict "@type" "BreadcrumbList" "itemListElement" $bc) -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $g | jsonify | safeJS }}</script>

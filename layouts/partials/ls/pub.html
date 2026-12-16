@@ -1,0 +1,14 @@
+{{- $p := .page -}}{{- $it := eq .lang "it" -}}
+<li>
+<span class="y">{{ $p.Date.Format "2006" }}</span>
+<div>
+<h3 class="t"{{ with $p.Params.content_lang }}{{ if ne . ($.lang | default "en") }} lang="{{ . }}"{{ end }}{{ else }}{{ if $it }} lang="en"{{ end }}{{ end }}><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>
+<p class="au">{{ partial "ls/authors.html" (dict "authors" $p.Params.authors "lang" .lang) }}</p>
+<p class="ve"><i>{{ $p.Params.publication }}</i>{{ with $p.Params.publication_detail }}, {{ . }}{{ end }}</p>
+<p class="lk noprint">
+{{- with $p.Params.doi }}<a href="https://doi.org/{{ . }}" aria-label="DOI, {{ $p.Title }}">DOI</a>{{ end }}
+{{- with $p.Params.pdf_open }} <a href="{{ . }}" aria-label="{{ if $it }}PDF ad accesso aperto{{ else }}Open access PDF{{ end }}, {{ $p.Title }}">{{ if $it }}PDF aperto{{ else }}Open PDF{{ end }}</a>{{ end }}
+{{- with $p.Params.patent_url }} <a href="{{ . }}" aria-label="{{ if $it }}Scheda del brevetto{{ else }}Patent record{{ end }}, {{ $p.Title }}">{{ if $it }}Scheda del brevetto{{ else }}Patent record{{ end }}</a>{{ end }}
+{{- if not (or $p.Params.doi $p.Params.pdf_open $p.Params.patent_url) }}<a href="https://hdl.handle.net/{{ $p.Params.handle }}" aria-label="IRIS, {{ $p.Title }}">IRIS</a>{{ end }}</p>
+</div>
+</li>

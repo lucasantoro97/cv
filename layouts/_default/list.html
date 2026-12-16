@@ -1,0 +1,4 @@
+{{ define "main" }}
+<div class="wrap page"><header class="page-head"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div></header>
+<ul class="rows">{{ range .RegularPages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></div>
+{{ end }}

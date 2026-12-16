@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="wrap page" data-pagefind-body><header class="page-head"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div>
+<p class="acts"><a class="btn" href="https://www.comunitadiconnessioni.org/author/luca-santoro/">Author page on Comunità di Connessioni</a></p></header>
+<ul class="art">{{ range site.Data.writing }}<li><h2 lang="it"><a href="{{ .url }}" hreflang="it">{{ .title }}</a></h2>
+<p class="when" style="margin-top:.35rem"><time datetime="{{ (time.AsTime .date).Format "2006-01-02" }}">{{ (time.AsTime .date).Format "2 January 2006" }}</time>. {{ .topic }}{{ with .with }}. With {{ . }}{{ end }}</p>
+<p>{{ .en }}</p><p lang="it">{{ .it }}</p></li>{{ end }}</ul></div>
+{{ end }}

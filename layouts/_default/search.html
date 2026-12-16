@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="wrap page"><header class="page-head"><h1>Search the site</h1></header>
+<label for="q" style="display:block;margin-bottom:.4rem">Title, author or topic</label>
+<input id="q" type="search" autocomplete="off" autofocus>
+<p id="n" role="status" class="when" style="margin-top:.8rem"></p><ul class="hits" id="r"></ul></div>
+<script type="module">
+const q=document.getElementById("q"),r=document.getElementById("r"),n=document.getElementById("n");let pf,k=0;
+async function go(){const v=q.value.trim(),me=++k;if(!v){r.replaceChildren();n.textContent="";return}
+try{pf??=await import("{{ "pagefind/pagefind.js" | relURL }}")}catch{n.textContent="Search did not load. Reload the page, or use the publication list.";return}
+const s=await pf.search(v),d=await Promise.all(s.results.slice(0,20).map(x=>x.data()));if(me!==k)return;
+n.textContent=s.results.length?s.results.length+(s.results.length===1?" page found":" pages found"):"No page matches “"+v+"”. Try a single word, such as fatigue or nugget.";
+r.replaceChildren(...d.map(x=>{const li=document.createElement("li"),a=document.createElement("a"),p=document.createElement("p");a.href=x.url;a.textContent=x.meta.title;p.innerHTML=x.excerpt;li.append(a,p);return li}))}
+let t;q.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(go,180)});const i=new URLSearchParams(location.search).get("q");if(i){q.value=i;go()}
+</script>
+{{ end }}

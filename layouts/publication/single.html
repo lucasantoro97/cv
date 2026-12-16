@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $t := index .Params.publication_types 0 }}{{ $l := .Params.content_lang | default "en" }}
+{{- $names := dict "article-journal" "Journal article" "paper-conference" "Conference paper" "patent" "Patent" "thesis" "PhD thesis" "article-magazine" "Trade magazine article" }}
+{{- $fmt := index (dict "year" "2006" "month" "January 2006") (.Params.date_precision | default "day") | default "2 January 2006" }}
+<article class="wrap page" data-pagefind-body>
+<p class="crumb"><a href="{{ .Parent.RelPermalink }}">Publications</a></p>
+<header class="page-head"><h1 style="font-size:clamp(1.8rem,1.35rem + 1.7vw,2.5rem);max-width:24em"{{ if ne $l "en" }} lang="{{ $l }}"{{ end }}>{{ .Title }}</h1>
+<p class="au" style="margin-top:1rem;font-size:1.15rem">{{ partial "ls/authors.html" (dict "authors" .Params.authors "lang" "en") }}</p></header>
+<p class="acts" style="margin-top:0">
+{{- with .Params.pdf_open }}<a class="btn main" href="{{ . }}">Open access PDF</a>{{ end }}
+{{- with .Params.doi }}<a class="btn" href="https://doi.org/{{ . }}">Publisher page</a>{{ end }}
+{{- with .Params.patent_url }}<a class="btn main" href="{{ . }}">Patent record</a>{{ end }}
+<a class="btn" href="https://hdl.handle.net/{{ .Params.handle }}">IRIS record</a></p>
+<dl class="facts">
+<dt>Type</dt><dd>{{ index $names $t }}</dd>
+<dt>Published in</dt><dd{{ if ne $l "en" }} lang="{{ $l }}"{{ end }}><i>{{ .Params.publication }}</i>{{ with .Params.publication_detail }}, {{ . }}{{ end }}</dd>
+<dt>Date</dt><dd>{{ .Date.Format $fmt }}</dd>
+{{- with .Params.doi }}<dt>DOI</dt><dd><a href="https://doi.org/{{ . }}">{{ . }}</a></dd>{{ end }}
+{{- with .Params.tags }}<dt>Topics</dt><dd><ul class="tagl">{{ range . }}<li><a href="{{ (printf "tags/%s/" (urlize .)) | relURL }}">{{ . }}</a></li>{{ end }}</ul></dd>{{ end }}
+</dl>
+{{- with .Params.abstract }}<section class="prose block"><h2>Abstract</h2><p>{{ . }}</p></section>{{ end }}
+{{- with .Resources.GetMatch "featured*" }}{{ $f := .Fit "1200x900 webp q84 #ffffff" }}<figure class="pic"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" loading="lazy" alt="Figure from the paper"><figcaption>Figure from the paper.</figcaption></figure>{{ end }}
+{{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+{{- with .Resources.Get "cite.bib" }}<section class="block" data-pagefind-ignore><h2>Cite this work</h2><pre tabindex="0"><code>{{ .Content }}</code></pre></section>{{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="wrap page" data-pagefind-body><header class="page-head"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div></header>
+<h2 class="vh">Courses</h2>
+<ul class="cv">{{ range site.Data.cv.teaching }}<li><span class="w">{{ .years }}</span><div><h3 lang="it"><a href="{{ .url }}">{{ .course }}</a></h3><p>{{ with .course_en }}{{ . }}. {{ end }}{{ .level }}, Politecnico di Torino</p></div></li>{{ end }}</ul>
+<section class="block prose"><h2>Students and theses</h2><p>Students interested in a thesis on weld inspection, active thermography, fatigue or machine learning on thermal data can write to <a href="mailto:luca.santoro@polito.it">luca.santoro@polito.it</a>.</p></section></div>
+{{ end }}

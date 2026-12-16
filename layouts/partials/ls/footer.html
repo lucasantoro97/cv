@@ -1,0 +1,17 @@
+{{- $it := eq .Params.page_lang "it" -}}
+<footer class="foot">
+<div class="wrap foot-in">
+<div>
+<p class="foot-name">Luca Santoro</p>
+<p>{{ if $it }}Dipartimento di Ingegneria Meccanica e Aerospaziale (DIMEAS)<br>Politecnico di Torino, corso Duca degli Abruzzi 24, 10129 Torino{{ else }}Department of Mechanical and Aerospace Engineering (DIMEAS)<br>Politecnico di Torino, corso Duca degli Abruzzi 24, 10129 Torino, Italy{{ end }}</p>
+<p><a href="mailto:luca.santoro@polito.it">luca.santoro@polito.it</a></p>
+</div>
+<ul class="foot-links">
+{{- range site.Data.cv.profiles }}
+<li><a href="{{ if $it }}{{ .url_it | default .url }}{{ else }}{{ .url }}{{ end }}" rel="me">{{ if $it }}{{ .name_it | default .name }}{{ else }}{{ .name }}{{ end }}</a></li>
+{{- end }}
+</ul>
+</div>
+<p class="wrap foot-end">© {{ now.Year }} Luca Santoro. {{ if $it }}Testi sotto licenza{{ else }}Text licensed under{{ end }} <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/{{ if $it }}deed.it{{ end }}" rel="license">CC BY-NC-ND 4.0</a>.</p>
+</footer>
+<script>document.getElementById("theme").addEventListener("click",function(){var r=document.documentElement,d=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),n=d==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}})</script>

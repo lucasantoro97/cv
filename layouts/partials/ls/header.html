@@ -1,0 +1,20 @@
+{{- $it := eq .Params.page_lang "it" -}}
+{{- $here := .RelPermalink -}}
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="{{ if $it }}{{ "it/" | relURL }}{{ else }}{{ site.Home.RelPermalink }}{{ end }}">Luca Santoro</a>
+<nav aria-label="{{ if $it }}Principale{{ else }}Main{{ end }}">
+<ul>
+{{- range site.Menus.main }}
+{{- $u := .URL | relURL }}
+<li><a href="{{ $u }}"{{ if eq $u $here }} aria-current="page"{{ else if and .Params.section (eq .Params.section $.Section) }} aria-current="true"{{ end }}>{{ if $it }}{{ .Params.it | default .Name }}{{ else }}{{ .Name }}{{ end }}</a></li>
+{{- end }}
+</ul>
+</nav>
+<div class="tools">
+{{- if $it }}<a class="lang" href="{{ site.Home.RelPermalink }}" lang="en" hreflang="en">English</a>{{ else }}<a class="lang" href="{{ "it/" | relURL }}" lang="it" hreflang="it">Italiano</a>{{ end }}
+<a class="ico" href="{{ "search/" | relURL }}" aria-label="{{ if $it }}Cerca nel sito{{ else }}Search the site{{ end }}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 18 18"/></svg></a>
+<button class="ico" id="theme" type="button" aria-label="{{ if $it }}Cambia tema chiaro o scuro{{ else }}Switch between light and dark{{ end }}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path class="half" d="M10 3a7 7 0 0 1 0 14z"/></svg></button>
+</div>
+</div>
+</header>

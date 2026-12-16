@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="wrap page" data-pagefind-body>
+<p class="crumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+<header class="page-head"><h1 style="font-size:clamp(1.8rem,1.35rem + 1.7vw,2.5rem);max-width:24em"{{ with .Params.content_lang }} lang="{{ . }}"{{ end }}>{{ .Title }}</h1></header>
+<dl class="facts"><dt>Event</dt><dd>{{ with .Params.event_url }}<a href="{{ . }}">{{ $.Params.event }}</a>{{ else }}{{ .Params.event }}{{ end }}</dd><dt>When</dt><dd>{{ .Params.when }}</dd><dt>Where</dt><dd>{{ .Params.place }}</dd>{{ with .Params.role }}<dt>Role</dt><dd>{{ . }}</dd>{{ end }}</dl>
+<div class="prose">{{ .Content }}</div>
+{{- with .Resources.GetMatch "featured*" }}{{ $f := .Fit "1200x900 webp q82" }}<figure class="pic"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" loading="lazy" alt="{{ $.Params.photo_alt }}"><figcaption>{{ $.Params.photo_alt }}.</figcaption></figure>{{ end }}
+{{- with .Params.papers }}<section class="block"><h2>Papers</h2><ol class="pubs">{{ range . }}{{ with site.GetPage (printf "/publication/%s" .) }}{{ partial "ls/pub.html" (dict "page" . "lang" "en") }}{{ end }}{{ end }}</ol></section>{{ end }}
+</article>
+{{ end }}

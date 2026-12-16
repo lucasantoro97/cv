@@ -1,0 +1,1 @@
+{{- $n := len .authors -}}{{- range $i, $a := .authors -}}{{ if $i }}{{ if and (eq (add $i 1) $n) (gt $n 1) }} {{ cond (eq $.lang "it") "e" "and" }} {{ else }}, {{ end }}{{ end }}{{ if eq $a "Luca Santoro" }}<b>{{ $a }}</b>{{ else }}{{ $a }}{{ end }}{{- end -}}

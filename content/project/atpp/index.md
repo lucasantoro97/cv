@@ -1,12 +1,15 @@
 ---
-title: ATPP - Active Thermography Test Post-Processing 
+title: ATPP
+seo_title: "ATPP, post-processing software for active thermography | Luca Santoro"
+description: "ATPP (Active Thermography Test Post-Processing) is Python software by Luca Santoro for filtering, analysing and visualising infrared camera recordings."
+summary: Python software that filters, analyses and visualises recordings from active thermography tests.
+when: "2024"
+weight: 4
 date: 2024-09-16
-tags:
-  - Active Thermography
-  - Computer Vision
-  - Python
+lastmod: 2026-12-16
+hide_image: true
 ---
 
-ATPP is a Python library for post-processing FLIR thermal camera data.
-[Link to library!](https://github.com/lucasantoro97/atpp).
-Active Thermography Test Post-Processing (ATPP) is a powerful tool designed to help users analyze and process thermography data. This application offers a range of post-processing techniques, including data filtering, noise reduction, and advanced visualization options for enhanced analysis.
+ATPP stands for Active Thermography Test Post-Processing. It reads recordings from infrared cameras, filters the data, reduces noise and displays the result for analysis. I wrote it to process the tests behind my own research.
+
+The code is not public. If you would like to use it for research, write to [luca.santoro@polito.it](mailto:luca.santoro@polito.it).

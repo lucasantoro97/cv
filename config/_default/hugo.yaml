@@ -24,6 +24,8 @@ removePathAccents: true
 build:
   writeStats: true
 enableGitInfo: false
+# Topic names keep the case used in the publication files.
+capitalizeListTitles: false
 summaryLength: 30
 pagination:
   pagerSize: 10
@@ -33,9 +35,9 @@ footnotereturnlinkcontents: <sup>^</sup>
 ignoreFiles: [\.ipynb$, .ipynb_checkpoints$, \.Rmd$, \.Rmarkdown$, _cache$]
 permalinks:
   authors: '/author/:slug/'
-disableAliases: true
+disableAliases: false
 outputs:
-  home: [HTML, RSS, headers, redirects, backlinks]
+  home: [HTML, RSS]
   section: [HTML, RSS]
 imaging:
   resampleFilter: lanczos
@@ -45,7 +47,6 @@ timeout: 600000
 taxonomies:
   author: authors
   tag: tags
-  publication_type: publication_types
 markup:
   _merge: deep
   highlight:

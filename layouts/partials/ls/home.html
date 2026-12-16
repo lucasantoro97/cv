@@ -1,0 +1,54 @@
+{{- $it := eq .Params.page_lang "it" -}}{{- $lang := cond $it "it" "en" -}}
+{{- $src := resources.Get "media/luca-santoro.png" -}}
+{{- $a := $src.Crop "480x600 Top webp q82" -}}{{- $b := $src.Crop "600x750 Top webp q82" -}}{{- $j := $src.Crop "480x600 Top jpg q85" -}}
+<section class="hero"><div class="wrap hero-in">
+<div>
+<h1>Luca Santoro</h1>
+<p class="role">{{ if $it }}Ricercatore al Politecnico di Torino, Dipartimento di Ingegneria Meccanica e Aerospaziale.<br>Cofondatore e CEO di Therness.{{ else }}Assistant Professor at Politecnico di Torino, Department of Mechanical and Aerospace Engineering.<br>Co-founder and CEO of Therness.{{ end }}</p>
+<div class="bio">{{ .Content }}</div>
+<p class="acts"><a class="btn main" href="{{ "experience/" | relURL }}">{{ if $it }}Curriculum{{ else }}Curriculum vitae{{ end }}</a><a class="btn" href="mailto:luca.santoro@polito.it">{{ if $it }}Scrivimi{{ else }}Email me{{ end }}</a></p>
+<ul class="ids">{{ range first 5 site.Data.cv.profiles }}<li><a href="{{ if $it }}{{ .url_it | default .url }}{{ else }}{{ .url }}{{ end }}" rel="me">{{ if $it }}{{ .name_it | default .name }}{{ else }}{{ .name }}{{ end }}</a></li>{{ end }}</ul>
+</div>
+<figure><picture><source type="image/webp" srcset="{{ $a.RelPermalink }} 480w, {{ $b.RelPermalink }} 600w" sizes="(max-width:46rem) 13rem, 19rem"><img class="portrait" src="{{ $j.RelPermalink }}" width="480" height="600" alt="{{ if $it }}Luca Santoro durante una lezione, davanti a una lavagna{{ else }}Luca Santoro giving a lecture in front of a blackboard{{ end }}" fetchpriority="high"></picture></figure>
+</div></section>
+
+<section class="sec" id="research"><div class="wrap">
+<div class="sec-head"><h2>{{ if $it }}Ricerca{{ else }}Research{{ end }}</h2></div>
+<div class="areas">
+{{- range site.Data.research }}
+{{- $img := "" }}{{ $fig := .fig }}
+{{- if hasPrefix $fig "asset:" }}{{ $img = resources.Get (strings.TrimPrefix "asset:" $fig) }}{{ else }}{{ with site.GetPage (printf "/%s" $fig) }}{{ $img = .Resources.GetMatch "featured*" }}{{ end }}{{ end }}
+<article class="area">
+<figure>{{ with $img }}{{ $f := .Fit "640x480 webp q82 #ffffff" }}<img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" loading="lazy" alt="">{{ end }}<figcaption>{{ if $it }}{{ .cap_it }}{{ else }}{{ .cap }}{{ end }}</figcaption></figure>
+<div><h3>{{ if $it }}{{ .name_it }}{{ else }}{{ .name }}{{ end }}</h3>
+<p>{{ if $it }}{{ .it }}{{ else }}{{ .en }}{{ end }}</p>
+<ul class="rel">{{ range .pubs }}{{ with site.GetPage (printf "/publication/%s" .) }}<li><a href="{{ .RelPermalink }}"{{ if $it }} lang="en"{{ end }}>{{ .Title }}</a>, {{ .Date.Format "2006" }}</li>{{ else }}{{ errorf "missing publication %s" . }}{{ end }}{{ end }}</ul>
+</div></article>
+{{- end }}
+</div></div></section>
+
+<section class="sec" id="papers"><div class="wrap">
+{{- $all := where site.RegularPages "Section" "publication" }}
+{{- $nj := 0 }}{{ $nc := 0 }}{{ range $all }}{{ $t := index .Params.publication_types 0 }}{{ if eq $t "article-journal" }}{{ $nj = add $nj 1 }}{{ else if eq $t "paper-conference" }}{{ $nc = add $nc 1 }}{{ end }}{{ end }}
+<div class="sec-head"><h2>{{ if $it }}Pubblicazioni scelte{{ else }}Selected publications{{ end }}</h2><a href="{{ "publication/" | relURL }}">{{ if $it }}Tutte: {{ $nj }} articoli su rivista, {{ $nc }} contributi a convegno{{ else }}All {{ $nj }} journal articles and {{ $nc }} conference papers{{ end }}</a></div>
+<ol class="pubs">{{ range (where $all "Params.featured" true).ByDate.Reverse }}{{ partial "ls/pub.html" (dict "page" . "lang" $lang) }}{{ end }}</ol>
+</div></section>
+
+<section class="sec" id="talks"><div class="wrap two">
+<div><div class="sec-head"><h2>{{ if $it }}Novità{{ else }}News{{ end }}</h2><a href="{{ "event/" | relURL }}">{{ if $it }}Convegni e seminari{{ else }}Talks and events{{ end }}</a></div>
+<ul class="rows">{{ range site.Data.news }}<li><span class="when">{{ if $it }}{{ .when_it }}{{ else }}{{ .when }}{{ end }}</span><a href="{{ .page | relURL }}">{{ if $it }}{{ .text_it }}{{ else }}{{ .text }}{{ end }}</a></li>{{ end }}</ul></div>
+<div><div class="sec-head"><h2>{{ if $it }}Articoli divulgativi{{ else }}Writing{{ end }}</h2><a href="{{ "writing/" | relURL }}">{{ if $it }}Tutti gli articoli{{ else }}All articles{{ end }}</a></div>
+<ul class="rows">{{ range first 4 site.Data.writing }}<li><span class="when">{{ if $it }}{{ .topic_it }}{{ else }}{{ .topic }}{{ end }}, {{ (time.AsTime .date).Format "2006" }}</span><a href="{{ .url }}" lang="it" hreflang="it">{{ .title }}</a></li>{{ end }}</ul>
+<p class="when" style="margin-top:.9rem">{{ if $it }}Pubblicati su Comunità di Connessioni.{{ else }}Published in Italian on Comunità di Connessioni.{{ end }}</p></div>
+</div></section>
+
+<section class="sec therness" id="therness"><div class="wrap">
+<h2>{{ if $it }}Dalla ricerca all'industria{{ else }}From research to industry{{ end }}</h2>
+{{- if $it }}
+<p>Therness è lo spin-off del Politecnico di Torino nato per portare in fabbrica la ricerca sulla termografia delle saldature. Progetta termocamere, telecamere per il bagno di fusione e software con AI che controllano la saldatura mentre viene eseguita.</p>
+<p><a href="{{ "project/therness/" | relURL }}">Il progetto Therness</a> oppure <a href="https://www.therness.com/it/sistema-monitoraggio-saldatura/">therness.com</a></p>
+{{- else }}
+<p>Therness is the Politecnico di Torino spin-off created to bring research on weld thermography to the factory floor. It designs thermal cameras, weld-pool cameras and AI software that check a weld while it is being made.</p>
+<p><a href="{{ "project/therness/" | relURL }}">About the Therness project</a> or visit <a href="https://www.therness.com/">therness.com</a></p>
+{{- end }}
+</div></section>

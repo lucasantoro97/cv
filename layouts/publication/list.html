@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="wrap page">
+<header class="page-head"><h1>{{ .Title }}</h1><div class="lead">{{ .Content }}</div>
+<p class="acts"><a class="btn" href="{{ "uploads/santoro-publications.bib" | relURL }}" download>BibTeX, all entries</a><a class="btn" href="https://scholar.google.com/citations?user=xgJHkPcAAAAJ">Google Scholar</a><a class="btn" href="https://iris.polito.it/cris/rp/rp104000">IRIS PoliTo</a></p></header>
+<nav aria-label="Topics"><h2 style="font-size:1.1rem">By topic</h2><ul class="tagl" style="margin-top:.4rem">{{ range site.Taxonomies.tags.Alphabetical }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>{{ end }}</ul></nav>
+{{- $types := slice (slice "article-journal" "Journal articles") (slice "paper-conference" "Conference papers") (slice "patent" "Patents") (slice "thesis" "PhD thesis") (slice "article-magazine" "Trade magazine") }}
+{{- range $types }}{{ $k := index . 0 }}
+{{- $sel := where $.RegularPages "Params.publication_types" "intersect" (slice $k) }}
+{{- if $sel }}<section class="block" id="{{ $k }}"><h2>{{ index . 1 }}</h2><ol class="pubs">{{ range $sel.ByDate.Reverse }}{{ partial "ls/pub.html" (dict "page" . "lang" "en") }}{{ end }}</ol></section>{{ end }}
+{{- end }}
+</div>
+{{ end }}

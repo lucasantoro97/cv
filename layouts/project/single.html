@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="wrap page" data-pagefind-body>
+<p class="crumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+<header class="page-head"><h1>{{ .Title }}</h1><p class="lead">{{ .Params.summary }}</p>
+{{- with .Params.site }}<p class="acts"><a class="btn main" href="{{ . }}">{{ $.Params.site_label }}</a></p>{{ end }}</header>
+{{- with .Params.facts }}<dl class="facts">{{ range . }}<dt>{{ .k }}</dt><dd>{{ .v | $.Page.RenderString }}</dd>{{ end }}</dl>{{ end }}
+{{- $im := .Resources.GetMatch "featured*" }}{{ with .Params.card_image }}{{ $im = resources.Get . }}{{ end }}
+{{- with $im }}{{ if not $.Params.hide_image }}{{ $f := .Fit "1000x700 webp q84 #ffffff" }}<figure class="pic"><img src="{{ $f.RelPermalink }}" width="{{ $f.Width }}" height="{{ $f.Height }}" alt="{{ $.Params.image_alt }}"><figcaption>{{ $.Params.image_alt }}.</figcaption></figure>{{ end }}{{ end }}
+<div class="prose">{{ .Content }}</div>
+{{- with .Params.papers }}<section class="block"><h2>Related publications</h2><ol class="pubs">{{ range . }}{{ with site.GetPage (printf "/publication/%s" .) }}{{ partial "ls/pub.html" (dict "page" . "lang" "en") }}{{ else }}{{ errorf "missing %s" . }}{{ end }}{{ end }}</ol></section>{{ end }}
+</article>
+{{ end }}
