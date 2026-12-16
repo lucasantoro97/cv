@@ -12,4 +12,4 @@ lastmod: 2026-12-16
 
 Studio ciò che il calore rivela di una saldatura. Unisco termocamere, riscaldamento laser e a induzione e machine learning per trovare i difetti e misurare i giunti senza sezionarli.
 
-Dal 2024 sono ricercatore al Dipartimento di Ingegneria Meccanica e Aerospaziale (DIMEAS); nel 2025 ho concluso il dottorato sulla termografia attiva dei giunti saldati. Guido anche Therness, lo spin-off del Politecnico che porta questo lavoro sulle linee di produzione.
+Dal 2025 sono ricercatore al Dipartimento di Ingegneria Meccanica e Aerospaziale (DIMEAS); nello stesso anno ho concluso il dottorato sulla termografia attiva dei giunti saldati. Guido anche Therness, lo spin-off del Politecnico che porta questo lavoro sulle linee di produzione.
